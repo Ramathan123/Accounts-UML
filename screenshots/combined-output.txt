@@ -1,0 +1,10 @@
+$ java -cp out happy.accounts.Main
+Savings withdraw 80k: true
+Savings withdraw 900k (rejected): false
+Current withdraw 250k (uses overdraft): true
+
+--- Statements ---
+Savings SAV-301 | Balance: UGX 800800.00 | Interest rate: 4.0%
+Current CUR-302 | Balance: UGX -50000.00 | Overdraft: UGX 75000.00
+
+Total worth for Happy Nakato: UGX 750800.00

@@ -1,0 +1,45 @@
+@startuml accounts
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+title Happy — Community Bank Accounts Module
+
+interface Statement {
+  + generateStatement(): String
+}
+
+abstract class Account {
+  # accountNo: String
+  # balance: double
+  + Account(accountNo: String, opening: double)
+  + deposit(amount: double): void
+  + {abstract} withdraw(amount: double): boolean
+  + getBalance(): double
+  + generateStatement(): String
+}
+
+class SavingsAccount {
+  - rate: double
+  + SavingsAccount(accountNo, opening, rate)
+  + withdraw(amount: double): boolean
+  + addInterest(): void
+}
+
+class CurrentAccount {
+  - overdraft: double
+  + CurrentAccount(accountNo, opening, overdraft)
+  + withdraw(amount: double): boolean
+}
+
+class Customer {
+  - name: String
+  - accounts: List<Account>
+  + addAccount(a: Account): void
+  + totalWorth(): double
+}
+
+Statement <|.. Account
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+Customer o-- "0..*" Account
+
+@enduml

@@ -1,0 +1,25 @@
+QN1 — Section A, Question 1 — Written Answers (Happy)
+
+Part (a) — Relationships in Figure 1
+-------------------------------------
+
+1. Realisation (interface implementation)
+   Account implements the Statement interface. Every account type must provide
+   generateStatement(), but the interface carries no fields of its own.
+
+2. Inheritance / generalisation
+   SavingsAccount and CurrentAccount both extend the abstract class Account.
+   They inherit accountNo, balance, deposit(), and getBalance(), and each
+   supplies its own withdraw() rules.
+
+3. Aggregation (Customer — Account)
+   Customer holds a List<Account> with multiplicity 1 on the Customer side and
+   0..* on the Account side. One customer may own zero or many accounts; each
+   account reference is stored inside the customer object but accounts are not
+   destroyed when a customer object is removed from memory.
+
+What 1 — 0..* means:
+   Every Customer can have from zero up to many Account objects linked to them.
+   An Account object in this diagram is not forced to belong to a Customer
+   (the 0..* end allows accounts to exist without being attached yet), but once
+   addAccount() is called the customer keeps a reference to that account.
